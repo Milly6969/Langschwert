@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#3a251a"><link rel="icon" href="assets/icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon.png"><link rel="stylesheet" href="style.css"><title>Langschwert · The Way of the Long Sword</title></head>
+<body>
+<div id="splash" class="hidden" aria-hidden="true"><button id="enterHallBtn" type="button">Enter</button></div>
+<div id="cardAnimationLayer" class="card-animation-layer" aria-hidden="true"></div>
+<div id="resultPanel" class="result-panel hidden" role="dialog" aria-modal="true" aria-labelledby="resultHeading"><div class="result-codex"><div class="result-ornament">❦ ⚔ ❦</div><div id="resultSeal" class="result-seal"><img src="assets/icon.png" alt="Langschwert heraldic seal"></div><div id="resultWinner" class="result-winner"></div><h2 id="resultHeading"></h2><p id="resultDetail"></p><div class="result-actions"><button id="resultNew" class="primary">New Bout</button><button id="resultMenu">Hall Menu</button><button id="resultClose" class="mini">View Board</button></div></div></div>
+<main class="app">
+<header class="brand"><img src="assets/title.png" alt="Langschwert — The Way of the Long Sword"><p>TWO SCHOOLS · ONE HALL</p></header>
+<section id="lobby" class="lobby" aria-label="Langschwert menu">
+  <button id="settingsBtn" class="settings-gear" type="button" aria-label="Settings">⚙</button>
+  <div class="main-menu-buttons">
+    <button id="singleMenuBtn" class="parchment-menu" type="button" aria-expanded="false"><span>Play Solo</span></button>
+    <button id="localBtn" class="parchment-menu" type="button"><span>Pass and Play</span></button>
+    <button id="multiMenuBtn" class="parchment-menu" type="button" aria-expanded="false"><span>Online Play</span></button>
+  </div>
+  <div id="singleOptions" class="menu-options hidden" role="dialog" aria-label="Solo game settings">
+    <button class="close-options" data-close-menu="true" type="button" aria-label="Close">×</button>
+    <h2>Challenge a Swordsman</h2>
+    <div class="form-row"><label for="aiLevel">Opponent</label><select id="aiLevel"><option value="apprentice">Apprentice</option><option value="swordsman" selected>Swordsman</option><option value="master">Master</option></select></div>
+    <div class="form-row"><label for="aiSide">Your school</label><select id="aiSide"><option value="blue">Blue — Fleur-de-lis</option><option value="red">Red — Lion</option></select></div>
+    <button id="singleBtn" class="primary full">Begin Bout</button>
+  </div>
+  <div id="multiOptions" class="menu-options hidden" role="dialog" aria-label="Online game settings">
+    <button class="close-options" data-close-menu="true" type="button" aria-label="Close">×</button>
+    <h2>Private Online Hall</h2>
+    <div id="connectState" class="connectState">Connecting to Firebase…</div>
+    <label for="playerName">Your name</label><input id="playerName" placeholder="Enter your name" maxlength="24" autocomplete="nickname">
+    <button id="createBtn" class="primary full" disabled>Create Private Room</button>
+    <div class="join-grid"><input id="roomInput" maxlength="6" placeholder="Room code" autocomplete="off"><button id="joinBtn" disabled>Join Room</button></div>
+    <button id="resumeBtn" class="text-btn hidden">Resume previous room</button>
+    <p class="helper">Enter the same room code on another device.</p>
+  </div>
+  <div id="settingsPanel" class="menu-options hidden" role="dialog" aria-label="Settings">
+    <button class="close-options" data-close-menu="true" type="button" aria-label="Close">×</button>
+    <h2>Settings</h2>
+    <label class="settings-sound"><input type="checkbox" id="menuSound" checked> Sound effects</label>
+    <p class="helper">Music and effects can be replaced in a later update.</p>
+  </div>
+  <div id="lobbyError" class="error hidden"></div>
+</section>
+<section id="arena" class="arena hidden" aria-label="Langschwert game">
+  <div id="waiting" class="waiting hidden">Waiting for your opponent to join… <strong id="waitingCode"></strong></div>
+  <div id="gameplay">
+    <div class="top-cards hand-zone" id="topHand">
+      <div id="opponentCards" class="card-pair" aria-label="Opponent’s techniques"></div>
+      <div id="exchangeTop" class="side-container" aria-label="Opponent exchange technique"><div id="exchangeTopCard"></div></div>
+    </div>
+    <div id="boardShell" class="board-shell">
+      <div class="square-layer" id="squareLayer"></div>
+      <div class="piece-layer" id="pieceLayer" aria-hidden="true"></div>
+    </div>
+    <div class="bottom-cards hand-zone" id="bottomHand">
+      <div id="myCards" class="card-pair" aria-label="Your techniques"></div>
+      <div id="exchangeBottom" class="side-container" aria-label="Your exchange technique"><div id="exchangeCard"></div></div>
+    </div>
+    <div class="status sr-only" aria-live="polite"><span id="hint"></span><span id="lastMove"></span></div>
+    <div class="game-error-wrap"><div id="gameError" class="error hidden"></div></div>
+  </div>
+  <button id="gameMenuBtn" class="game-corner-gear" type="button" aria-label="Game menu" aria-expanded="false" aria-controls="gameMenuPanel">⚙</button>
+  <aside id="gameMenuPanel" class="game-menu-panel hidden" role="dialog" aria-label="Game settings">
+    <div class="game-menu-head"><strong>Langschwert</strong><button id="closeGameMenu" type="button" aria-label="Close game menu">×</button></div>
+    <div class="room-bar"><span id="roomTag">LOCAL DUEL</span><div class="room-actions"><button id="copyBtn" class="mini hidden">Copy invite</button><button id="lobbyBtn" class="mini">Home</button></div></div>
+    <div class="turn-panel sr-only"><strong id="turnText"></strong><span id="turnDetail"></span></div>
+    <div class="game-actions">
+      <button id="flipBtn" class="mini hidden">Flip board</button>
+      <label id="autoFlipWrap" class="mini-label hidden"><input id="autoFlip" type="checkbox" checked> Auto flip</label>
+      <button id="passBtn" class="mini hidden">Pass turn</button>
+      <button id="rematchBtn" class="mini hidden">New bout</button>
+      <button id="resignBtn" class="mini danger">Resign</button>
+      <label><input type="checkbox" id="soundCheck" checked> Sound</label>
+    </div>
+  </aside>
+</section>
+<footer>LANGSCHWERT · THE WAY OF THE LONG SWORD</footer>
+</main><script src="game.js"></script><script type="module" src="app.js"></script></body></html>

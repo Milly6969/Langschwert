@@ -1,0 +1,567 @@
+:root{font-family:Georgia,'Times New Roman',serif;color:#f8e1b4;background:#1b110e;--gold:#daa768;--blue:#204767;--red:#7b2b27}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#110c0bb3,#130a0c91),url('assets/hall.jpg') center top/cover fixed no-repeat;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;color:#f7e0b7;background:linear-gradient(#6c452a,#332019);border:1px solid #b48a56;border-radius:8px;padding:10px 13px}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ffe49f;outline-offset:2px}
+.app{max-width:690px;margin:auto;padding:2px 8px 30px}.brand{text-align:center}.brand img{display:block;object-fit:contain;width:min(85%,410px);max-height:124px;margin:0 auto}.brand p{margin:-6px 0 11px;letter-spacing:.18em;font-size:.7rem;text-shadow:0 2px 4px #000}
+.hidden{display:none!important}.lobby-card{max-width:460px;margin:9px auto;padding:25px;background:linear-gradient(#332419ed,#201712f5);border:2px solid #ab7e46;border-radius:16px;box-shadow:0 10px 25px #000b;text-align:center}.lobby-card h1{margin:4px 0;color:#f0c68d}.lobby-card h2{margin:5px 0 14px;color:#efd09b;font-size:1.18rem}.lobby-card p{line-height:1.42}.primary{background:linear-gradient(#efc787,#bd874d);color:#301d10;font-weight:750;border-color:#f9d99b}.full{width:100%;margin:9px auto}.helper{font-size:.8rem;color:#d1b897}.divider{height:1px;background:#a57c4b;margin:22px 0}.lobby-card label{display:block;text-align:left;font-size:.78rem;margin:13px 0 5px}.lobby-card input{padding:12px;background:#1c1412;border:1px solid #9b754b;color:#fff;min-width:0;width:100%;border-radius:8px}.join-grid{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}.join-grid input{text-transform:uppercase;letter-spacing:.08em}.connectState{font-size:.77rem;color:#e0cba3;margin:9px auto}.text-btn{background:none;border:none;text-decoration:underline;color:#f4d9a3}
+.room-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px;color:#ffe4af;font-size:.8rem}.room-bar #roomTag{font-weight:bold;letter-spacing:.05em}.room-actions{display:flex;gap:5px}.mini{font-size:.77rem;padding:6px 9px;white-space:nowrap}.turn-panel{border:1px solid #b68c5d;background:#2b1c13e9;border-radius:9px;text-align:center;padding:8px;margin:6px 0}.turn-panel strong{display:block;font-size:1.05rem}.turn-panel span{display:block;font-size:.76rem;color:#d7c0a0;margin-top:3px}.waiting{text-align:center;padding:22px;border:1px dashed #c49b61}.waiting strong{display:block;font-size:1.5rem;padding:8px}.card-label{display:flex;justify-content:space-between;align-items:center;gap:5px;text-transform:uppercase;font-family:system-ui,sans-serif;color:#f2dbb8;font-size:clamp(.52rem,1.9vw,.69rem);letter-spacing:.06em;margin:10px 2px 5px}.card-label span:last-child{color:#c9b9a2}
+.card-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.technique{display:flex;flex-direction:column;gap:1px;min-width:0;position:relative;background:linear-gradient(#f6e1ba,#d7b081);border:2px solid #99612f;border-radius:8px;padding:6px;box-shadow:0 3px 7px #0008;color:#4b2817;text-align:center;overflow:hidden;min-height:128px}.technique:after{content:'';position:absolute;inset:3px;border:1px solid #a36c42a0;pointer-events:none;border-radius:5px}.technique:disabled{opacity:.86}.technique.active{outline:3px solid #f3d488;box-shadow:0 0 16px #ffc46b94}.technique h3{font-family:Georgia,serif;margin:0;font-size:clamp(.81rem,2.7vw,1.09rem);font-weight:750;color:#4b291c}.art{display:block;align-self:center;width:90%;height:57px;object-fit:contain;mix-blend-mode:multiply}.art-fallback{display:flex;align-items:center;justify-content:center;color:#865a39;font-size:2rem;height:57px;opacity:.65}.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;width:82px;height:82px;align-self:center;margin:3px auto 0}.dot{border:1px solid #71564040;background:#65442a0e}.dot.mark{background:#563428;border-radius:50%;border:2px solid #b99b6f}.dot.centre{background:#b58b35;border:2px solid #786031;border-radius:50%}.opponent .dot.mark{background:#7e332d}.technique .unverified{font-family:system-ui,sans-serif;font-size:.47rem;letter-spacing:.03em;color:#735642}
+.board-shell{position:relative;width:100%;aspect-ratio:1;background:url('assets/board.png') center/100% 100% no-repeat;filter:drop-shadow(0 9px 11px #000b);isolation:isolate}.square-layer{position:absolute;left:6.4%;top:6.45%;width:87%;height:86.8%;display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr);z-index:2}.sq{padding:0;background:transparent;border:none;border-radius:0;box-shadow:none;position:relative;min-width:0}.sq:focus-visible{outline-offset:-6px}.sq.from:after{content:'';position:absolute;inset:6%;border:3px solid #e9be64;border-radius:50%;box-shadow:0 0 10px #dabb69}.sq.legal:before{content:'';position:absolute;width:24%;aspect-ratio:1;left:38%;top:38%;border-radius:50%;background:#b7b06499;border:1px solid #867936}.sq.last:after{content:'';position:absolute;inset:4%;border:3px solid #b052426b;border-radius:4px}
+.piece-layer{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}.figure{position:absolute;width:var(--figsize);aspect-ratio:1;left:var(--left);top:var(--top);transform:translate(-50%,var(--offsetY));transition:left 540ms cubic-bezier(.3,.7,.2,1),top 540ms cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 6px 3px #1b0c0980);will-change:left,top;contain:layout style}.figure img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 72%;transition:transform 175ms,filter 175ms;user-select:none}.figure.lifted{filter:drop-shadow(0 12px 8px #1c131399) drop-shadow(0 0 5px #eac36d8c)}.figure.lifted img{transform:translateY(-6%) rotateZ(-1.4deg) scale(1.05)}.figure.moving{filter:drop-shadow(0 16px 10px #1b100fa6)}.figure.moving img{transform:translateY(-9%) rotateZ(2deg) scale(1.07)}.figure.settling img{animation:settle 260ms cubic-bezier(.15,.75,.3,1)}@keyframes settle{0%{transform:translateY(-6%) scale(1.06)}65%{transform:translateY(1%) scale(.99)}100%{transform:none}}
+.bottom-cards{display:grid;grid-template-columns:minmax(0,1fr) clamp(75px,22%,138px);gap:9px;align-items:start}.side-container{display:flex;flex-direction:column;gap:3px;align-items:center}.side-container>span{font: .61rem system-ui,sans-serif;color:#dcc7a7}.side-container .technique{width:100%;min-height:95px;filter:grayscale(.25) brightness(.86);opacity:.9}.side-container .technique h3{font-size:.72rem}.side-container .art,.side-container .art-fallback{height:33px}.side-container .dots{width:56px;height:56px}.side-container .unverified{display:none}.bottom-cards .technique{min-height:118px}.status{font: .77rem system-ui,sans-serif;color:#f7e5ca;text-align:center;margin:8px auto;line-height:1.4}.status #lastMove{display:block;color:#d3be9c;margin-top:2px}.game-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}.game-actions label{font: .8rem system-ui,sans-serif;color:#e9ce9c}.game-actions input{accent-color:#d5a767}.danger{background:linear-gradient(#72342a,#3d201e)}.error{border:1px solid #d0776d;background:#4e2226;border-radius:7px;padding:10px;font-size:.84rem;margin:10px auto}.app footer{text-align:center;margin-top:20px;font-size:.59rem;letter-spacing:.08em;color:#b69d7e}
+@media(max-width:470px){.app{padding:1px 5px 25px}.brand img{width:min(90%,310px);max-height:85px}.brand p{font-size:.57rem;margin:-7px 0 5px}.card-pair{gap:6px}.technique{min-height:112px;padding:4px}.art,.art-fallback{height:44px}.dots{width:66px;height:66px}.bottom-cards{gap:6px;grid-template-columns:minmax(0,1fr) 75px}.bottom-cards .technique{min-height:110px}.side-container .dots{width:44px;height:44px}.side-container .art,.side-container .art-fallback{height:30px}.side-container .technique{min-height:88px}.room-bar{font-size:.66rem}.turn-panel{padding:6px}.turn-panel strong{font-size:.91rem}}
+@media(prefers-reduced-motion:reduce){.figure,.figure img{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* LANGSCHWERT v2: rival schools, illuminated fighting-manual cards and mobile-first menus */
+.splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:linear-gradient(180deg,#170e0bb0,#23130b78 48%,#150c0bdd),url('assets/hall.jpg') center/cover no-repeat;overflow:auto;padding:18px}
+.splash-inner{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;width:min(100%,520px);min-height:min(790px,96svh);background:linear-gradient(145deg,#2b180fe8,#21150dde);border:2px solid #af854a;box-shadow:0 0 0 7px #210e07b8,0 0 50px #000;border-radius:14px;padding:24px 12px;text-align:center}
+.splash-inner:before{content:'✦';position:absolute;top:12px;left:16px;color:#d6ae6c}.splash-inner:after{content:'✦';position:absolute;bottom:12px;right:16px;color:#d6ae6c}
+.splash-logo{display:block;width:min(92%,420px);margin:0 auto;filter:drop-shadow(0 6px 8px #0008)}
+.splash-seal{display:block;width:clamp(135px,45vw,220px);aspect-ratio:1;object-fit:cover;margin:12px auto 17px;border-radius:26px;box-shadow:0 10px 30px #0009,0 0 0 2px #dcab68}
+.splash-inner p{font-size:.68rem;letter-spacing:.16em;line-height:1.6;max-width:300px;color:#f0cca0}.enter-hall{margin-top:22px;width:min(280px,80%);font-size:1.18rem;padding:13px 22px}
+.splash-banners{position:absolute;top:5%;left:7%;right:7%;display:flex;justify-content:space-between;pointer-events:none}.banner{display:block;background:#8b3328;color:#f5c486;font-size:1.55rem;padding:8px 9px 20px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);border:1px solid #a67c48}.banner.blue{background:#173f66}
+.lobby-card{background:linear-gradient(165deg,#442b1cdb,#21140ff0 65%),url('assets/hall.jpg') center/cover;border:2px solid #c49a56;padding:18px 17px}.lobby-crest img{width:86px;height:86px;border-radius:20px;box-shadow:0 7px 20px #000b}.lobby-card h1{font-family:Georgia,serif;font-size:1.5rem;margin:10px 0 5px}.lobby-lede{font-size:.89rem;margin:5px auto 16px;max-width:330px;color:#ebd7b4}.main-menu-buttons{display:grid;grid-template-columns:1fr;gap:11px}.menu-option{width:100%;min-height:88px;display:flex;align-items:center;text-align:left;gap:16px;padding:10px 18px;background:linear-gradient(125deg,#754a29,#2f2017);border:2px solid #bd9459;box-shadow:inset 0 1px 2px #ffc9834f,0 8px 12px #0007}.menu-option[aria-expanded="true"]{outline:2px solid #f2c77f}.menu-option strong{display:block;font-size:1.18rem;color:#ffe1a6}.menu-option small{font-family:system-ui,sans-serif;display:block;color:#d5c0a5;font-size:.72rem;margin-top:6px}.menu-glyph{font-family:Georgia,serif;color:#ebbe70;font-size:2rem;text-align:center;width:44px;flex:none}.menu-options{padding:11px 11px 14px;margin:12px auto;border:1px solid #ac8651;background:#170f0cdf;border-radius:9px}.menu-options h2{margin:6px 0 12px}.form-row{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:8px 0;text-align:left}.form-row label{margin:0}.form-row select{background:#291b13;color:#f6dfb3;border:1px solid #a57b4e;padding:10px;border-radius:8px;width:65%;min-width:0}.menu-footer{font-size:.62rem;letter-spacing:.12em;color:#eac17f;margin:17px auto 0}
+.technique{background:linear-gradient(145deg,#fff2d2 0%,#f2d7aa 45%,#cda070 100%);border:2px solid #87552a;box-shadow:inset 0 0 0 3px #e9c69e,inset 0 0 0 5px #98663c44,0 3px 9px #0008;border-radius:8px;padding:7px 5px;isolation:isolate}
+.technique h3{position:relative;z-index:1;font-family:Georgia,'Times New Roman',serif;text-shadow:0 1px #fff5ce;letter-spacing:.013em;border-bottom:1px solid #8b5e3b70;padding-bottom:3px;margin:0 9px 2px}
+.technique .ornate-corner{position:absolute;color:#ab7147;font-size:1rem;line-height:1;opacity:.8;z-index:1}.ornate-corner.one{top:4px;left:5px}.ornate-corner.two{top:4px;right:5px;transform:scaleX(-1)}
+.technique .art{height:65px;width:99%;max-width:280px;object-fit:contain;mix-blend-mode:multiply}
+.technique .art-fallback{height:65px;background:radial-gradient(ellipse,#ae7d5430,transparent 70%);font-size:1.85rem}
+.technique .dots{background:linear-gradient(160deg,#f1d09d9c,#e9c9a17d);border:1px solid #8e6245;width:85px;height:85px;padding:2px;margin:3px auto}
+.technique .dot{border:1px solid #76523448}.technique .dot.mark{border:2px solid #a8733e;background:radial-gradient(circle at 35% 30%,#7c4238,#4c231e);box-shadow:0 1px 1px #5b301c80}.technique .dot.centre{border:2px solid #9b6f38;background:radial-gradient(circle at 35% 25%,#edcc77,#ad802d)}
+.card-label{margin:8px 2px 4px}
+.top-cards,.bottom-cards{display:grid;grid-template-columns:minmax(0,1fr) clamp(75px,22%,138px);gap:9px;align-items:center}
+.top-cards:has(>.side-container.hidden),.bottom-cards:has(>.side-container.hidden){grid-template-columns:minmax(0,1fr)}
+.top-cards .card-pair{grid-row:1;grid-column:1}
+.top-cards .technique{transform:rotate(180deg)}
+.top-cards .side-container{grid-column:2;grid-row:1}
+.top-cards .side-container>span{transform:rotate(180deg)}
+.side-container .technique{min-height:92px;padding:4px 2px;opacity:.9;filter:saturate(.63) brightness(.92)}
+.side-container .technique h3{font-size:clamp(.55rem,1.8vw,.79rem);margin:0 2px 2px;padding:0}
+.side-container .technique .art,.side-container .technique .art-fallback{height:33px}
+.side-container .technique .dots{width:48px;height:48px;padding:0}
+.side-container .ornate-corner{font-size:.58rem}
+.side-container .unverified{display:none}
+.top-cards .card-pair .technique{transform:rotate(180deg)}
+.sq.legal:before{content:'⚜';display:flex;align-items:center;justify-content:center;position:absolute;left:27%;top:25%;width:46%;height:50%;border:none;border-radius:0;color:#85621e;background:none;text-shadow:0 1px 0 #ffe4a5,0 0 8px #ae893acc;font-size:clamp(20px,5.5vw,35px);font-family:Georgia,serif;line-height:1;opacity:.82}
+.sq.legal:has(+*){} /* selectors remain simple for Android compatibility */
+.card-animation-layer{position:fixed;inset:0;z-index:100;pointer-events:none}
+.flying-technique{position:fixed;z-index:2000;pointer-events:none;transform-origin:top left;filter:drop-shadow(0 12px 8px #110a08ba);overflow:visible}
+.flying-technique .technique{min-height:0}
+#autoFlipWrap{display:flex;align-items:center;gap:4px}
+@media(max-width:470px){.app{padding:1px 4px 25px}.lobby-card{padding:14px 12px}.technique{min-height:122px;padding:5px 3px}.technique .art,.technique .art-fallback{height:51px}.technique .dots{width:68px;height:68px;padding:1px}.top-cards,.bottom-cards{gap:5px;grid-template-columns:minmax(0,1fr) 74px}.technique h3{font-size:clamp(.73rem,2.5vw,.91rem)}.side-container .technique h3{font-size:.57rem}.side-container .technique .art{height:28px}.side-container .technique .dots{width:43px;height:43px}.side-container .technique{min-height:80px}.turn-panel{padding:6px}.status{font-size:.72rem}.menu-option{min-height:78px}.splash-inner{min-height:92svh}}
+@media(prefers-reduced-motion:reduce){.flying-technique{display:none}}
+
+/* Langschwert v3 finishing pass */
+.result-panel{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:18px;background:#100907c9;backdrop-filter:blur(4px)}
+.result-codex{width:min(96vw,440px);padding:24px 20px;text-align:center;color:#54321d;border:8px ridge #a8753d;outline:2px solid #f4cc88;background:linear-gradient(135deg,#f9e9c8,#e4c292 65%,#f8e3bc);box-shadow:0 25px 60px #000d,inset 0 0 38px #9557273d;border-radius:9px}
+.result-ornament{color:#a17139;letter-spacing:.8em;margin:0 0 9px}
+.result-seal{margin:0 auto 8px;width:100px;height:100px;border:4px solid #a46d32;border-radius:50%;background:#71291f;overflow:hidden;box-shadow:0 4px 15px #53341c6b}
+.result-seal.blue{background:#1d4b70}.result-seal img{width:100%;height:100%;object-fit:cover}
+.result-winner{font:700 .8rem system-ui,sans-serif;letter-spacing:.15em;color:#77471b}
+.result-codex h2{font-size:clamp(1.6rem,7vw,2.3rem);margin:10px auto;color:#6c301b;text-shadow:0 1px #ffeabe}
+.result-codex p{margin:8px auto 22px;font-size:.95rem}.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.result-actions button{font-size:.85rem}
+.technique.guard{--family-color:#8e733b}.technique.ward{--family-color:#6a6e72}.technique.strike{--family-color:#984d41}
+.technique h3:after{content:' ';display:block;width:38%;height:2px;background:var(--family-color,#a47b46);opacity:.65;margin:2px auto 0}
+.technique.active{filter:brightness(1.09);box-shadow:inset 0 0 0 3px #ffedc2,0 0 15px #f1c161}
+.technique.opponent{cursor:default}
+.side-container .technique{opacity:.73;filter:saturate(.7) brightness(.88)}
+.top-cards .side-container .technique{transform:rotate(180deg)}
+.sq.legal:before{content:'⚜';border:0;background:transparent;color:#806022;text-shadow:0 1px 1px #fff0c1,0 0 8px #b99b49;opacity:.86;border-radius:0;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.flying-technique{display:none!important}}
+/* Restrained candlelight in the castle hall; never masks touch targets. */
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 7% 35%,#ffb6470a,transparent 42%),radial-gradient(ellipse at 91% 37%,#ffbd5909,transparent 44%);animation:torchlight 8s ease-in-out infinite alternate}
+@keyframes torchlight{from{opacity:.56}to{opacity:.98}}
+.app{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+
+
+/* Langschwert UI v4 — three parchment choices with an Onitama-style title entrance */
+body{overflow-x:hidden}
+body:not(.playing){background:linear-gradient(180deg,#150d0920,#120a08a0),url('assets/hall.jpg') center/cover fixed no-repeat}
+body:not(.playing) .app{max-width:none;padding:0;min-height:100svh;display:flex;align-items:center;flex-direction:column}
+body:not(.playing) .brand{width:100%;height:44svh;min-height:240px;position:relative;display:grid;place-items:end center;padding-bottom:0;animation:title-arrive 1.65s cubic-bezier(.2,.82,.22,1) both}
+body:not(.playing) .brand img{width:min(96vw,680px);max-width:unset;max-height:36svh;filter:drop-shadow(0 4px 5px #000d);object-fit:contain}
+body:not(.playing) .brand p{margin:-4px auto 6px;font-size:.65rem;letter-spacing:.25em}
+@keyframes title-arrive{0%{transform:translateY(26svh) scale(1.18);opacity:0}25%{opacity:1}60%{transform:translateY(19svh) scale(1.1)}100%{transform:translateY(0) scale(1);opacity:1}}
+.lobby{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:45svh;padding:12px 16px max(18px,env(safe-area-inset-bottom))}
+.main-menu-buttons{width:min(86vw,350px);display:flex;flex-direction:column;gap:16px;animation:menu-arrive .6s 1.2s both}
+@keyframes menu-arrive{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.parchment-menu{width:100%;border-radius:4px 11px 7px 4px;min-height:62px;padding:10px 24px;display:flex;justify-content:center;align-items:center;color:#4d2b18;font-size:clamp(1.23rem,5vw,1.65rem);font-weight:800;text-shadow:0 1px #fff7da;border:2px solid #a87b44;box-shadow:inset 0 0 0 3px #f7dfb9,inset 0 0 0 5px #b88c55aa,0 8px 12px #130803a8;background:radial-gradient(ellipse at 50% 45%,#fff2d1 10%,#e4ba7e 70%,#b17e46 100%);position:relative}
+.parchment-menu:before,.parchment-menu:after{position:absolute;top:4px;bottom:4px;width:9px;background:linear-gradient(90deg,#986234,#f5cf93,#80502a);content:'';border-radius:6px;box-shadow:0 1px 3px #3d2110}
+.parchment-menu:before{left:-5px}.parchment-menu:after{right:-5px}
+.parchment-menu:active{transform:translateY(2px)}
+.settings-gear{position:absolute;top:13px;right:16px;z-index:20;display:grid;place-items:center;padding:0;width:48px;height:48px;border:2px solid #f3ce80;border-radius:50%;background:radial-gradient(circle,#795032,#2b190e);font:32px Georgia;color:#f9dfab;box-shadow:0 2px 10px #000}
+.lobby>.menu-options{position:fixed;z-index:30;top:50%;left:50%;transform:translate(-50%,-50%);width:min(90vw,420px);max-height:82svh;overflow:auto;padding:22px;background:linear-gradient(155deg,#f9e7c7,#cda06a);border:5px ridge #b88b53;border-radius:8px;box-shadow:0 0 0 100vmax #080402b8,0 15px 35px #000c;color:#432a1a}
+.lobby>.menu-options h2{font-size:1.35rem;color:#66381c;margin:10px 0 15px;text-align:center}.lobby>.menu-options label{color:#502f19}.lobby>.menu-options input,.lobby>.menu-options select{background:#fcf3da;color:#3c2515;border:1px solid #99713d}.lobby>.menu-options .helper,.lobby>.menu-options .connectState{color:#654831}
+.lobby>.menu-options .close-options{float:right;font-size:25px;padding:0 10px;color:#58321b;background:transparent;border:0}
+.settings-sound{display:flex!important;justify-content:center;gap:10px;align-items:center;font-size:1rem!important}
+body.playing .brand{display:none}
+body.playing .app{max-width:680px;padding:0 4px 4px}
+body.playing .room-bar{margin:2px 4px 0;font-size:.65rem;min-height:23px}
+body.playing .room-bar .mini{font-size:.65rem;padding:3px 6px}
+body.playing .turn-panel{display:flex;justify-content:center;align-items:center;gap:8px;margin:1px 1px 2px;padding:3px 6px;min-height:23px}
+body.playing .turn-panel strong{font-size:.79rem;white-space:nowrap}
+body.playing .turn-panel span{font-size:.6rem;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.playing .card-label{font-size:.55rem;margin:1px 2px 2px;min-height:11px;line-height:1.1}
+/* Match both active hands: never resize the pair when the exchange card changes hands. */
+body.playing .top-cards,body.playing .bottom-cards{width:100%;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(53px,17%)!important;gap:5px;align-items:center}
+body.playing .card-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
+body.playing .top-cards .card-pair,body.playing .bottom-cards .card-pair{grid-column:1;grid-row:1}
+body.playing .top-cards .side-container,body.playing .bottom-cards .side-container{grid-column:2;grid-row:1}
+body.playing .card-pair .technique{width:100%;height:var(--card-h,105px)!important;min-height:0!important;max-height:var(--card-h,105px);padding:2px 3px!important;display:flex;justify-content:space-evenly;gap:0;overflow:hidden}
+body.playing .card-pair .technique h3{font-size:clamp(.67rem,2.8vw,.9rem);line-height:1.03;padding:0;margin:1px 9px}
+body.playing .card-pair .technique .art,body.playing .card-pair .technique .art-fallback{height:var(--fight-h,38px)!important;max-width:100%;object-fit:contain;flex-shrink:1}
+body.playing .card-pair .technique .dots{width:var(--diagram,42px)!important;height:var(--diagram,42px)!important;flex-shrink:0;margin:0 auto;padding:1px}
+body.playing .technique .unverified{display:none}
+body.playing .side-container{height:var(--card-h,105px);gap:2px;min-width:0;justify-content:center}
+body.playing .side-container>span{font: .49rem system-ui,sans-serif;letter-spacing:.01em}
+body.playing .side-container .technique{min-height:0!important;height:calc(var(--card-h,105px) - 13px)!important;max-height:calc(var(--card-h,105px) - 13px);width:100%;padding:1px!important;display:flex;justify-content:space-evenly;gap:0;overflow:hidden;opacity:.68;filter:grayscale(.65) brightness(.85)}
+body.playing .side-container .technique h3{font-size:clamp(.43rem,1.75vw,.65rem);line-height:1.05;margin:0;padding:0}
+body.playing .side-container .technique .art,body.playing .side-container .technique .art-fallback{height:var(--side-fight-h,23px)!important}
+body.playing .side-container .technique .dots{width:var(--side-diagram,28px)!important;height:var(--side-diagram,28px)!important;margin:0 auto;padding:0}
+.exchange-empty{height:calc(var(--card-h,105px) - 13px);display:grid;place-items:center;border:1px dashed #b99a6a;border-radius:5px;background:linear-gradient(#6e5b4d55,#261a1355);color:#bea78170;font-size:1.5rem;width:100%;filter:grayscale(1);opacity:.5}
+body.playing .board-shell{width:min(calc(100vw - 8px),calc(100svh - var(--reserved-ui,286px)),620px)!important;max-width:none;aspect-ratio:1;margin:2px auto!important}
+body.playing .status{margin:2px auto;font-size:.62rem;line-height:1.1;min-height:13px}
+body.playing .status #lastMove{display:none}
+body.playing .game-actions{gap:5px;flex-wrap:nowrap;overflow-x:auto;padding:1px 0;min-height:26px}
+body.playing .game-actions .mini{font-size:.66rem;padding:4px 7px}
+body.playing .game-actions label{white-space:nowrap;font-size:.67rem}
+body.playing .app footer{display:none}
+/* Powerful heraldic legal move stamps fill their square. */
+body.playing .sq.legal:before{content:'⚜'!important;display:flex!important;align-items:center;justify-content:center;position:absolute;inset:4%!important;width:92%!important;height:92%!important;color:#d8b759!important;background:none!important;text-shadow:0 2px 3px #00182c,0 0 6px #1e5688!important;font-size:clamp(40px,15vw,100px)!important;line-height:1;opacity:.88!important;box-shadow:none!important;z-index:1}
+body.playing .square-layer[data-turn="red"] .sq.legal:before{content:'♌'!important;color:#c94735!important;text-shadow:0 1px 2px #240500,0 0 10px #8c241b!important}
+body.playing .square-layer[data-turn="blue"] .sq.legal:before{color:#3975bd!important;text-shadow:0 1px 2px #081f42,0 0 10px #286fb8!important}
+@media(max-width:470px){:root{--card-h:103px;--fight-h:38px;--diagram:39px;--side-fight-h:20px;--side-diagram:27px;--reserved-ui:280px}body.playing .technique .ornate-corner{font-size:.55rem}}
+@media(max-height:680px){:root{--card-h:88px;--fight-h:27px;--diagram:34px;--side-fight-h:16px;--side-diagram:23px;--reserved-ui:258px}body.playing .turn-panel span{display:none}body.playing .room-bar{min-height:21px}}
+@media(max-height:570px){:root{--card-h:78px;--fight-h:22px;--diagram:29px;--side-fight-h:13px;--side-diagram:20px;--reserved-ui:230px}body.playing .card-label span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){body:not(.playing) .brand,.main-menu-buttons{animation:none}}
+
+/* v4: actual heraldic emblems sourced from approved King cloak art, not Unicode stand-ins. */
+body.playing .sq.legal:before,
+body.playing .square-layer[data-turn="red"] .sq.legal:before,
+body.playing .square-layer[data-turn="blue"] .sq.legal:before{
+  content:''!important;
+  width:90%!important;height:90%!important;left:5%!important;top:5%!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+  filter:drop-shadow(0 2px 1px #341b0bbb) drop-shadow(0 0 5px #f4d18477)!important;
+  opacity:.82!important;
+}
+body.playing .square-layer[data-turn="red"] .sq.legal:before{background-image:url('assets/red_legal_emblem.png')!important}
+body.playing .square-layer[data-turn="blue"] .sq.legal:before{background-image:url('assets/blue_legal_emblem.png')!important}
+@media(max-height:680px){:root{--reserved-ui:285px}}
+@media(max-height:570px){:root{--reserved-ui:250px}}
+
+/* Langschwert v5: manuscript LANDSCAPE cards and uncluttered play screen.
+   Both exchange slots retain the same horizontal aspect ratio as active cards. */
+body.playing{overflow:hidden}
+body.playing .app{max-width:680px;padding:0 4px!important;min-height:100svh}
+body.playing .arena{position:relative;width:100%;min-height:100svh}
+body.playing #gameplay{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;width:100%;padding:0 0 1px}
+body.playing .hand-zone.top-cards,body.playing .hand-zone.bottom-cards{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  grid-template-columns:none!important;gap:2px!important;width:100%;margin:0!important;
+}
+body.playing .hand-zone .card-pair{
+  width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+}
+body.playing .hand-zone .card-pair .technique{
+  display:grid!important;grid-template-rows:minmax(11px,19%) minmax(0,1fr)!important;
+  align-content:stretch;justify-content:stretch;gap:0;
+  width:100%;aspect-ratio:2.35 / 1;
+  height:auto!important;max-height:none!important;min-height:0!important;
+  margin:0;padding:2px 4px!important;border-radius:6px;
+}
+body.playing .hand-zone .technique h3,
+body.playing .hand-zone .card-pair .technique h3{
+  margin:0 10px!important;padding:0!important;border:0!important;
+  font-size:clamp(9px,2.85vw,16px)!important;line-height:1.08!important;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+body.playing .hand-zone .technique h3:after{display:none}
+body.playing .hand-zone .technique .ornate-corner{font-size:clamp(8px,2.1vw,14px);top:3px}
+body.playing .hand-zone .technique .card-face{
+  min-height:0;height:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  align-items:center;gap:2px;overflow:hidden;padding:0 1px;
+}
+body.playing .hand-zone .card-illustration{
+  display:flex;min-height:0;height:100%;min-width:0;align-items:center;justify-content:center;
+  overflow:hidden;padding:0;
+}
+body.playing .hand-zone .card-illustration .art,
+body.playing .hand-zone .card-pair .technique .art,
+body.playing .hand-zone .side-container .technique .art{
+  width:100%!important;height:100%!important;max-width:none!important;max-height:100%!important;
+  object-fit:contain;mix-blend-mode:multiply;margin:0!important;
+}
+body.playing .hand-zone .card-illustration .art-fallback{
+  width:100%!important;height:100%!important;max-height:100%!important;
+  display:grid;place-items:center;font-size:clamp(15px,5vw,28px);
+}
+body.playing .hand-zone .card-diagram{
+  height:100%;width:100%;display:grid;place-items:center;min-width:0;min-height:0;
+}
+body.playing .hand-zone .card-diagram .dots,
+body.playing .hand-zone .card-pair .technique .dots,
+body.playing .hand-zone .side-container .technique .dots{
+  width:min(100%,58px)!important;height:auto!important;
+  max-height:100%!important;max-width:100%!important;
+  aspect-ratio:1;min-width:0;min-height:0;
+  margin:0!important;padding:1px!important;
+  place-self:center;
+}
+body.playing .hand-zone .side-container{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  width:35%;height:auto!important;min-height:0!important;
+  max-width:170px;min-width:106px;
+  align-self:center;grid-column:auto!important;grid-row:auto!important;
+  margin:0!important;padding:0!important;gap:0!important;
+}
+body.playing .hand-zone .side-container > span{display:none}
+body.playing .hand-zone .side-container > div{display:block;width:100%;}
+body.playing .hand-zone .side-container .technique{
+  display:grid!important;grid-template-rows:minmax(9px,19%) minmax(0,1fr)!important;
+  width:100%;height:auto!important;max-height:none!important;min-height:0!important;
+  aspect-ratio:2.35 / 1;
+  padding:1px 2px!important;
+  opacity:.74;filter:saturate(.35) brightness(.88);
+  margin:0!important;
+}
+body.playing .hand-zone .side-container .technique h3{font-size:clamp(8px,1.8vw,11px)!important;margin:0 4px!important;line-height:1!important;}
+body.playing .hand-zone .side-container .ornate-corner{font-size:8px;top:1px;opacity:.6}
+body.playing .hand-zone .exchange-empty{
+  width:100%;height:auto!important;aspect-ratio:2.35 / 1;
+  border:1px dashed #c6a06b70;border-radius:5px;filter:none;
+  background:linear-gradient(150deg,#caa47717,#311d0e14);font-size:0;opacity:.3;
+}
+/* Opponent sees both active and exchange cards from opposite end of the hall. */
+body.playing .top-cards .technique,body.playing .top-cards .side-container .technique{transform:rotate(180deg)}
+body.playing .bottom-cards .technique{transform:none}
+/* The board uses only available space after the two hands have been measured. */
+body.playing #boardShell{
+  width:var(--game-board-size,min(calc(100vw - 8px),620px))!important;
+  height:var(--game-board-size,min(calc(100vw - 8px),620px))!important;
+  max-width:620px;margin:0 auto!important;flex:0 0 auto;
+}
+/* The move/status hints remain available to screen readers without taking space. */
+.sr-only,body.playing .sr-only{
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;border:0!important;
+}
+body.playing .game-error-wrap{position:fixed;left:8px;right:8px;bottom:55px;z-index:95;pointer-events:none}
+body.playing .game-error-wrap .error{max-width:460px;margin:auto;font-size:.75rem;text-align:center}
+body.playing .game-corner-gear{
+  position:fixed;right:max(6px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));
+  width:34px;height:34px;padding:0;z-index:1001;
+  display:grid;place-items:center;border:1px solid #b99259;border-radius:50%;
+  background:linear-gradient(145deg,#e8ca94,#7a512d);color:#472814;
+  box-shadow:0 1px 5px #211108b8;font-size:22px;line-height:1;
+}
+body.playing .game-menu-panel{
+  position:fixed;z-index:1000;right:max(8px,env(safe-area-inset-right));
+  bottom:calc(max(6px,env(safe-area-inset-bottom)) + 40px);
+  width:min(90vw,300px);max-height:82svh;overflow:auto;
+  border:3px ridge #bb8c52;border-radius:10px;
+  background:linear-gradient(145deg,#f9e9c7,#d9b383 65%,#b47b46);
+  color:#4e2b17;padding:11px;box-shadow:0 9px 35px #140b09d9;
+}
+body.playing .game-menu-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+body.playing .game-menu-head strong{font-size:1.1rem;color:#5d341a}
+body.playing .game-menu-head button{font-size:22px;border:0;background:none;color:#5d341a;padding:0 7px}
+body.playing .game-menu-panel .room-bar{
+  display:flex!important;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;margin:7px 0!important;gap:4px;font-size:.68rem;color:#58371c;
+}
+body.playing .game-menu-panel .game-actions{
+  display:flex!important;flex-wrap:wrap!important;justify-content:flex-start;
+  gap:7px!important;overflow:visible!important;min-height:0;
+}
+body.playing .game-menu-panel .game-actions label{color:#512f19;font-family:system-ui,sans-serif;display:flex;align-items:center;gap:3px}
+body.playing .game-menu-panel .game-actions button,
+body.playing .game-menu-panel .room-actions button{font-size:.8rem!important;padding:6px 9px!important}
+body.playing .game-menu-panel .game-actions input{accent-color:#7e3e27}
+body.playing .app footer{display:none}
+body.playing .flying-technique .technique{
+  width:100%!important;height:100%!important;max-width:none!important;min-height:0!important;
+  aspect-ratio:2.35/1;display:grid!important;grid-template-rows:minmax(9px,19%) minmax(0,1fr)!important;
+  padding:2px 3px!important;
+}
+@media(max-width:380px){
+ body.playing .hand-zone .card-pair{gap:4px}
+ body.playing .hand-zone .card-pair .technique{padding:1px 2px!important}
+ body.playing .hand-zone .card-pair .technique h3{font-size:clamp(9px,2.5vw,13px)!important}
+ body.playing .hand-zone .side-container{width:31%;min-width:95px}
+}
+@media(max-height:680px){body.playing .hand-zone .card-pair .technique,
+ body.playing .hand-zone .side-container .technique,
+ body.playing .hand-zone .exchange-empty{aspect-ratio:2.65 / 1}}
+@media(prefers-reduced-motion:reduce){body.playing .flying-technique{display:none}}
+
+
+/* v6 illuminated manuscript cards: static manuscript image, LIVE rules-derived dots. */
+body.playing .hand-zone .card-pair .technique.illuminated-card,
+body.playing .hand-zone .side-container .technique.illuminated-card {
+ position:relative!important;display:block!important;padding:0!important;min-height:0!important;
+ height:auto!important;max-height:none!important;aspect-ratio:654 / 416!important;
+ background:none!important;border:none!important;border-radius:3% / 5%!important;
+ overflow:hidden!important;box-shadow:0 2px 7px #1008068c!important;
+}
+body.playing .hand-zone .card-pair .technique.illuminated-card{width:100%!important}
+body.playing .hand-zone .side-container .technique.illuminated-card{width:100%!important;filter:grayscale(.72) brightness(.83);opacity:.9}
+body.playing .hand-zone .technique.illuminated-card:after,
+body.playing .hand-zone .technique.illuminated-card:before{display:none!important}
+body.playing .technique.illuminated-card .manuscript-art{
+ width:100%!important;height:100%!important;position:absolute;inset:0;display:block!important;
+ object-fit:fill!important;mix-blend-mode:normal;pointer-events:none;user-select:none;
+}
+body.playing .hand-zone .technique.illuminated-card .sr-only{position:absolute!important;clip:rect(0,0,0,0)!important}
+body.playing .technique.illuminated-card .manuscript-diagram{
+ position:absolute;left:55.25%;top:32.9%;width:36.1%;height:61.4%;z-index:1;
+ display:block;pointer-events:none;
+}
+body.playing .technique.illuminated-card .manuscript-diagram .dots,
+body.playing .hand-zone .card-pair .technique.illuminated-card .dots,
+body.playing .hand-zone .side-container .technique.illuminated-card .dots{
+ display:grid!important;grid-template-columns:repeat(5,1fr)!important;grid-template-rows:repeat(5,1fr)!important;
+ gap:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ aspect-ratio:1!important;padding:0!important;margin:0!important;position:static!important;
+}
+body.playing .technique.illuminated-card .dots .dot{
+ border:0.7px solid #6b4b2873!important;border-radius:0!important;display:grid!important;place-items:center!important;
+ background:transparent!important;width:100%;height:100%;min-width:0;min-height:0;
+}
+body.playing .technique.illuminated-card .dots .dot:before{
+ content:'';width:0%;height:0%;border:0;box-shadow:none;display:block;border-radius:50%;
+}
+body.playing .technique.illuminated-card .dots .dot.mark:before{
+ width:61%;height:61%;background:#8d4129;border:1px solid #552f1f;
+ box-shadow:inset 1px 1px 1px #cf8a5680,0 0 0 0.5px #d9a45a;
+}
+body.playing .technique.illuminated-card .dots .dot.centre:before{
+ width:65%;height:65%;background:#e5b94f;border:1px solid #8b621f;
+ box-shadow:inset 1px 1px 2px #fff0a0,0 0 0 0.5px #ad7930;
+}
+body.playing .hand-zone .card-pair{gap:4px!important}
+body.playing .hand-zone .side-container{width:38%!important;min-width:0!important;max-width:205px!important;}
+body.playing .hand-zone .side-container .exchange-empty{visibility:hidden!important;aspect-ratio:654/416!important}
+body.playing .hand-zone .side-container .technique.illuminated-card{aspect-ratio:654/416!important}
+body.playing .top-cards .illuminated-card{transform:rotate(180deg)!important}
+body.playing .bottom-cards .illuminated-card{transform:none!important}
+body.playing .technique.illuminated-card.active{outline:3px solid #f9cf74!important;outline-offset:-2px!important;box-shadow:0 0 14px #f7da6cb5!important}
+@media(max-height:670px){body.playing .hand-zone .side-container{width:35%!important}}
+
+
+/* v7: restore full-width board priority and show full manuscript card edges on mobile. */
+body.playing .top-cards #exchangeTop{order:1!important}
+body.playing .top-cards #opponentCards{order:2!important}
+body.playing .bottom-cards #myCards{order:1!important}
+body.playing .bottom-cards #exchangeBottom{order:2!important}
+
+body.playing .hand-zone.top-cards,
+body.playing .hand-zone.bottom-cards{
+  gap:3px!important;
+}
+
+body.playing .hand-zone .card-pair{
+  width:min(94%, 448px)!important;
+  margin:0 auto!important;
+  gap:4px!important;
+}
+
+body.playing .hand-zone .side-container{
+  width:min(48%, 214px)!important;
+  max-width:214px!important;
+  min-width:112px!important;
+  margin:0 auto!important;
+}
+
+body.playing .hand-zone .card-pair .technique.illuminated-card,
+body.playing .hand-zone .side-container .technique.illuminated-card,
+body.playing .hand-zone .side-container .exchange-empty{
+  aspect-ratio:654 / 416!important;
+  border-radius:12px!important;
+}
+
+body.playing .hand-zone .card-pair .technique.illuminated-card,
+body.playing .hand-zone .side-container .technique.illuminated-card{
+  background:#e7d1a7!important;
+  box-shadow:0 2px 7px #1008068c!important;
+  overflow:hidden!important;
+}
+
+body.playing .technique.illuminated-card .manuscript-art{
+  position:absolute!important;
+  left:0.35%!important;
+  top:0.35%!important;
+  width:99.2%!important;
+  height:99.2%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  display:block!important;
+}
+
+body.playing .technique.illuminated-card .manuscript-diagram{
+  left:55.15%!important;
+  top:32.7%!important;
+  width:36.1%!important;
+  height:61.5%!important;
+}
+
+body.playing #boardShell{
+  width:var(--game-board-size, min(calc(100vw - 4px), 620px))!important;
+  height:var(--game-board-size, min(calc(100vw - 4px), 620px))!important;
+  max-width:620px!important;
+  margin:1px auto!important;
+}
+
+body.playing .board-shell{filter:drop-shadow(0 7px 10px #000b)!important}
+
+@media(max-width:430px){
+  body.playing .hand-zone .card-pair{width:min(96%, 404px)!important}
+  body.playing .hand-zone .side-container{width:min(52%, 188px)!important;min-width:104px!important}
+}
+
+@media(max-width:380px){
+  body.playing .hand-zone .card-pair{width:min(96%, 368px)!important}
+  body.playing .hand-zone .side-container{width:min(54%, 170px)!important;min-width:96px!important}
+}
+
+/* v7.1 — full width board, smaller full-frame illustrated cards, phone layout */
+body.playing{overflow-x:hidden!important;overflow-y:auto!important}
+body.playing .app{max-width:none!important;padding:0 2px 12px!important;width:100%!important}
+body.playing .arena,body.playing #gameplay{width:100%!important}
+body.playing #boardShell{
+ width:var(--game-board-size,min(calc(100vw - 4px),620px))!important;
+ height:var(--game-board-size,min(calc(100vw - 4px),620px))!important;
+ max-width:620px!important;min-width:0!important;margin:1px auto!important;
+}
+body.playing .hand-zone .card-pair{width:min(94vw,440px)!important;max-width:100%!important;gap:4px!important;margin:0 auto!important}
+body.playing .hand-zone .side-container{width:min(41vw,190px)!important;min-width:0!important;max-width:190px!important;margin:0 auto!important}
+body.playing .hand-zone .card-pair .technique.illuminated-card,
+body.playing .hand-zone .side-container .technique.illuminated-card{
+ width:100%!important;aspect-ratio:654/416!important;height:auto!important;
+ min-height:0!important;max-height:none!important;border-radius:2.3%!important;
+ background:#dec398!important;box-shadow:0 2px 5px #1e0f0b88!important;
+}
+body.playing .technique.illuminated-card .manuscript-art{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ object-position:center!important;
+}
+body.playing .top-cards #exchangeTop{order:1!important}
+body.playing .top-cards #opponentCards{order:2!important}
+body.playing .bottom-cards #myCards{order:1!important}
+body.playing .bottom-cards #exchangeBottom{order:2!important}
+body.playing .hand-zone.top-cards,body.playing .hand-zone.bottom-cards{gap:2px!important}
+
+
+/* v7.2 — always show the third-card slot and let the card artwork itself define the edge. */
+body.playing .hand-zone .side-container .exchange-empty{
+  visibility:visible!important;
+  display:flex!important;align-items:center;justify-content:center;
+  width:100%!important;aspect-ratio:654/416!important;
+  border-radius:2.3%!important;
+  border:1px dashed #b99a6a!important;
+  background:linear-gradient(#f1dfbf,#dcc39a)!important;
+  color:#8d6b42!important;
+  opacity:.42!important;
+  box-shadow:inset 0 0 0 1px #e8d7b7,0 1px 4px #140a0633!important;
+}
+body.playing .hand-zone .card-pair .technique.illuminated-card,
+body.playing .hand-zone .side-container .technique.illuminated-card{
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+body.playing .technique.illuminated-card .manuscript-art{
+  image-rendering:auto!important;
+}
+
+
+/* v8 — transparent original-manuscript silhouettes: NO generated card-frame decoration. */
+body.playing .hand-zone .card-pair .technique.illuminated-card,
+body.playing .hand-zone .side-container .technique.illuminated-card,
+body.playing .flying-technique .technique.illuminated-card {
+  background:transparent!important;
+  border:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  outline:none!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  display:block!important;
+  position:relative!important;
+  aspect-ratio:654/416!important;
+  min-height:0!important;
+  min-width:0!important;
+  height:auto!important;
+}
+body.playing .hand-zone .technique.illuminated-card::before,
+body.playing .hand-zone .technique.illuminated-card::after,
+body.playing .flying-technique .technique.illuminated-card::before,
+body.playing .flying-technique .technique.illuminated-card::after{display:none!important;content:none!important;}
+body.playing .technique.illuminated-card .manuscript-art,
+body.playing .flying-technique .manuscript-art {
+  display:block!important;
+  width:100%!important;height:100%!important;
+  left:0!important;top:0!important;inset:0!important;
+  position:absolute!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  border:none!important;border-radius:0!important;
+  box-shadow:none!important;background:transparent!important;
+}
+body.playing .technique.illuminated-card .manuscript-diagram,
+body.playing .flying-technique .manuscript-diagram{
+  left:var(--grid-x)!important;
+  top:var(--grid-y)!important;
+  width:var(--grid-w)!important;
+  height:var(--grid-h)!important;
+  position:absolute!important;
+  display:block!important;
+  pointer-events:none!important;
+}
+body.playing .technique.illuminated-card .manuscript-diagram .dots,
+body.playing .flying-technique .manuscript-diagram .dots {
+  display:grid!important;grid-template-columns:repeat(5,1fr)!important;
+  grid-template-rows:repeat(5,1fr)!important;
+  width:100%!important;height:100%!important;
+  gap:0!important;margin:0!important;padding:0!important;
+}
+body.playing .technique.illuminated-card .dots .dot,
+body.playing .flying-technique .dots .dot {
+  background:transparent!important;
+  border:0!important;border-radius:0!important;
+  width:100%!important;height:100%!important;
+}
+body.playing .hand-zone .technique.illuminated-card.active {
+  outline:none!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 0 7px #fbd57d) drop-shadow(0 0 3px #d9a75a)!important;
+}
+body.playing .hand-zone .side-container:has(.exchange-empty) {
+  display:flex!important;
+}
+body.playing .hand-zone .side-container .exchange-empty {
+  visibility:hidden!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:654/416!important;
+}
+body.playing .flying-technique {
+  position:fixed!important;
+  z-index:10000!important;
+  pointer-events:none!important;
+  overflow:visible!important;
+  filter:drop-shadow(0 12px 9px #10090390);
+}
+body.playing .flying-technique .technique.illuminated-card {
+  width:100%!important;height:100%!important;
+  aspect-ratio:654/416!important;
+  max-height:none!important;
+}
+body.playing .flying-technique .technique.illuminated-card .dots .dot::before {
+  display:block!important;
+}

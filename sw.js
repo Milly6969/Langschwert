@@ -1,0 +1,98 @@
+// Langschwert v8 GitHub Pages install: paths relative to this deployment folder.
+const CACHE='langschwert-gh-pages-v8-1';
+const FILES=[
+  "./",
+  "./index.html",
+  "./style.css",
+  "./game.js",
+  "./app.js",
+  "./sync.mjs",
+  "./card-map.js",
+  "./art-map.js",
+  "./grid-map.js",
+  "./firebase-config.js",
+  "./manifest.webmanifest",
+  "./assets/blue_legal_emblem.png",
+  "./assets/board.png",
+  "./assets/capture.wav",
+  "./assets/card.wav",
+  "./assets/cards/alber.webp",
+  "./assets/cards/eisenport.webp",
+  "./assets/cards/kron.webp",
+  "./assets/cards/krumphau.webp",
+  "./assets/cards/langort.webp",
+  "./assets/cards/nebenhut.webp",
+  "./assets/cards/ochs.webp",
+  "./assets/cards/pflug.webp",
+  "./assets/cards/scheitelhau.webp",
+  "./assets/cards/schielhau.webp",
+  "./assets/cards/schlussel.webp",
+  "./assets/cards/schrankhut.webp",
+  "./assets/cards/vom_tag.webp",
+  "./assets/cards/wechsel.webp",
+  "./assets/cards/zornhau.webp",
+  "./assets/cards/zwerchhau.webp",
+  "./assets/defeat.wav",
+  "./assets/fight_alber.webp",
+  "./assets/fight_nebenhut.webp",
+  "./assets/fight_ochs.webp",
+  "./assets/fight_pflug.webp",
+  "./assets/fight_schrankhut.webp",
+  "./assets/fight_vom_tag.webp",
+  "./assets/fight_zornhau.webp",
+  "./assets/fight_zwerchhau.webp",
+  "./assets/hall.jpg",
+  "./assets/icon-192.png",
+  "./assets/icon.png",
+  "./assets/move.wav",
+  "./assets/red_legal_emblem.png",
+  "./assets/select.wav",
+  "./assets/sprites/heraldic_blue_master_front_idle.png",
+  "./assets/sprites/heraldic_blue_master_front_lift.png",
+  "./assets/sprites/heraldic_blue_master_front_move.png",
+  "./assets/sprites/heraldic_blue_master_rear_idle.png",
+  "./assets/sprites/heraldic_blue_master_rear_lift.png",
+  "./assets/sprites/heraldic_blue_master_rear_move.png",
+  "./assets/sprites/heraldic_blue_student_front_idle.png",
+  "./assets/sprites/heraldic_blue_student_front_lift.png",
+  "./assets/sprites/heraldic_blue_student_front_move.png",
+  "./assets/sprites/heraldic_blue_student_rear_idle.png",
+  "./assets/sprites/heraldic_blue_student_rear_lift.png",
+  "./assets/sprites/heraldic_blue_student_rear_move.png",
+  "./assets/sprites/heraldic_red_master_front_idle.png",
+  "./assets/sprites/heraldic_red_master_front_lift.png",
+  "./assets/sprites/heraldic_red_master_front_move.png",
+  "./assets/sprites/heraldic_red_master_rear_idle.png",
+  "./assets/sprites/heraldic_red_master_rear_lift.png",
+  "./assets/sprites/heraldic_red_master_rear_move.png",
+  "./assets/sprites/heraldic_red_student_front_idle.png",
+  "./assets/sprites/heraldic_red_student_front_lift.png",
+  "./assets/sprites/heraldic_red_student_front_move.png",
+  "./assets/sprites/heraldic_red_student_rear_idle.png",
+  "./assets/sprites/heraldic_red_student_rear_lift.png",
+  "./assets/sprites/heraldic_red_student_rear_move.png",
+  "./assets/title.png",
+  "./assets/turn.wav",
+  "./assets/victory.wav"
+];
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil(Promise.all([
+    caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('langschwert-gh-pages-')&&key!==CACHE).map(key=>caches.delete(key)))),
+    self.clients.claim()
+  ]));
+});
+self.addEventListener('fetch',event=>{
+  const req=event.request,url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==self.location.origin)return;
+  if(req.mode==='navigate'){
+    event.respondWith(fetch(req).catch(()=>caches.match('./index.html')));
+    return;
+  }
+  event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{
+    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(req,copy)));}
+    return response;
+  })));
+});
