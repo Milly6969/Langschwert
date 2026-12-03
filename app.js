@@ -169,6 +169,19 @@ function makeFigure(i,p){const view=p.color===viewSide?'rear':'front',role=p.mas
 function boardRender(){const shell=$('squareLayer'),layer=$('pieceLayer');shell.dataset.turn=game.turn;shell.innerHTML='';layer.innerHTML='';const targets=new Set(allowed());
  for(let y=0;y<5;y++)for(let x=0;x<5;x++){const i=boardIndex(x,y),btn=document.createElement('button');btn.className=['sq',selectedFrom===i?'from':'',targets.has(i)?'legal':'',game.lastMove?.to===i?'last':''].join(' ');btn.setAttribute('aria-label',`Square ${x+1}, ${y+1}${game.board[i]?' '+game.board[i].color+' '+(game.board[i].master?'king':'retainer'):''}`);btn.onclick=()=>selectSquare(i);shell.appendChild(btn);}
  for(let i=0;i<25;i++){const p=game.board[i];if(p)layer.appendChild(makeFigure(i,p));}
+ // Only occupied legal capture destinations get a small visible repeat of the SAME emblem.
+ // Keep the main heraldic marker underneath the captured figure, preserving its appearance.
+ for(const i of targets){
+   const target=game.board[i];
+   if(!target||target.color===game.turn)continue;
+   const pos=point(i),mark=document.createElement('span');
+   mark.className='capture-emblem-peek '+game.turn;
+   mark.setAttribute('aria-hidden','true');
+   mark.style.left=(pos.left+5.4)+'%';
+   mark.style.top=(pos.top+5.2)+'%';
+   mark.style.zIndex=String(visualDepth(i,target)+5);
+   layer.appendChild(mark);
+ }
  // Animate just the newly received move, preserving nearest-row visual precedence.
  const m=game.lastMove;const key=`${mode}:${session?.code||'local'}:${game.version}`;
  if(m&&Number.isInteger(m.from)&&Number.isInteger(m.to)&&key!==animationKey){animationKey=key;const moved=layer.querySelector(`[data-i="${m.to}"]`);if(moved){const a=point(m.from),b=point(m.to),nearer=Math.max(a.y,b.y);moved.style.zIndex=String(100+nearer*20+(game.board[m.to]?.master?2:0)+4);moved.classList.add('moving');moved.style.transition='none';moved.style.setProperty('--left',a.left+'%');moved.style.setProperty('--top',a.top+'%');void moved.offsetWidth;moved.style.transition='left 540ms cubic-bezier(.3,.7,.2,1),top 540ms cubic-bezier(.3,.7,.2,1)';requestAnimationFrame(()=>{moved.style.setProperty('--left',b.left+'%');moved.style.setProperty('--top',b.top+'%');});setTimeout(()=>{if(!moved.isConnected)return;moved.classList.remove('moving');moved.classList.add('settling');moved.style.zIndex=String(visualDepth(m.to,game.board[m.to]));setTimeout(()=>moved.classList.remove('settling'),260)},555);}}

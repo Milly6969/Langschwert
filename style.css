@@ -565,3 +565,80 @@ body.playing .flying-technique .technique.illuminated-card {
 body.playing .flying-technique .technique.illuminated-card .dots .dot::before {
   display:block!important;
 }
+
+
+/* v9: cover illustration aesthetics and slower, more prominent opening. */
+body:not(.playing) .brand{
+ animation:title-arrive-v9 4.15s cubic-bezier(.18,.76,.22,1) both!important;
+ transform-origin:center center;
+}
+@keyframes title-arrive-v9{
+  0%{opacity:0;transform:translateY(20svh) scale(1.54)}
+  15%{opacity:1;transform:translateY(20svh) scale(1.54)}
+  43%{opacity:1;transform:translateY(20svh) scale(1.54)}
+  72%{opacity:1;transform:translateY(20svh) scale(1.54)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+body:not(.playing) .brand img{width:min(98vw,690px)!important;max-height:38svh!important}
+body:not(.playing) .main-menu-buttons{
+ animation:menu-arrive-v9 .9s 3.65s ease-out both!important;
+}
+@keyframes menu-arrive-v9{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+body:not(.playing) .parchment-menu{
+ position:relative!important;
+ min-height:66px!important;
+ padding:12px 27px!important;
+ background:transparent url('assets/manuscript-panel.png') center / 100% 100% no-repeat!important;
+ border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:drop-shadow(0 5px 5px #0a0404ae)!important;
+ font-family:Palatino Linotype,Book Antiqua,Georgia,serif!important;
+ font-weight:700!important;letter-spacing:.01em!important;color:#482712!important;
+ text-shadow:0 1px #fff1c2b8!important;
+}
+body:not(.playing) .parchment-menu:before,body:not(.playing) .parchment-menu:after{display:none!important}
+body:not(.playing) .parchment-menu span:first-letter{
+ font-size:1.42em;color:#9c3130;font-weight:900;
+}
+body:not(.playing) .parchment-menu:focus-visible{outline:3px solid #ffd782;outline-offset:2px}
+body:not(.playing) .lobby>.menu-options{
+ background:transparent url('assets/manuscript-panel-tall.png') center / 100% 100% no-repeat!important;
+ border:0!important;border-radius:0!important;
+ padding:45px 42px!important;
+ box-shadow:0 0 0 100vmax #080402b8!important;
+ color:#472b1b!important;
+ font-family:Palatino Linotype,Book Antiqua,Georgia,serif!important;
+}
+body:not(.playing) .lobby>.menu-options .primary,
+body:not(.playing) .lobby>.menu-options .join-grid button{
+ color:#492b18!important;
+ background:transparent url('assets/manuscript-panel.png') center /100% 100% no-repeat!important;
+ border:0!important;border-radius:0!important;
+ font-family:Palatino Linotype,Book Antiqua,Georgia,serif!important;
+ font-weight:bold!important;
+ min-height:45px;
+}
+body:not(.playing) .lobby>.menu-options input,
+body:not(.playing) .lobby>.menu-options select{
+ background:#f5e3bbd9!important;border:1px solid #986c3c!important;
+ color:#38251a!important;
+}
+body:not(.playing) .lobby>.menu-options .close-options{color:#6a3422!important}
+@media(max-height:680px){
+ body:not(.playing) .lobby>.menu-options{padding:29px 31px!important}
+ body:not(.playing) .parchment-menu{min-height:57px!important}
+}
+
+/* Capture squares: keep the same heraldic icon, only allow a small visible portion at
+   an exposed corner of an occupied destination; original full emblem remains beneath. */
+body.playing .piece-layer .capture-emblem-peek{
+  position:absolute;display:block;pointer-events:none;
+  width:6.6%;height:6.6%;
+  background-repeat:no-repeat;background-size:contain;background-position:center;
+  filter:drop-shadow(0 0 2px #e5cc8a);
+  opacity:.94;
+}
+body.playing .piece-layer .capture-emblem-peek.red{background-image:url('assets/red_legal_emblem.png')}
+body.playing .piece-layer .capture-emblem-peek.blue{background-image:url('assets/blue_legal_emblem.png')}
+@media(prefers-reduced-motion:reduce){
+ body:not(.playing) .brand,body:not(.playing) .main-menu-buttons{animation-duration:.01ms!important;animation-delay:0ms!important}
+}
