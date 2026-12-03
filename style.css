@@ -642,3 +642,175 @@ body.playing .piece-layer .capture-emblem-peek.blue{background-image:url('assets
 @media(prefers-reduced-motion:reduce){
  body:not(.playing) .brand,body:not(.playing) .main-menu-buttons{animation-duration:.01ms!important;animation-delay:0ms!important}
 }
+
+/* v10: true parchment-cutout panels/buttons, resized title, title light-sweep */
+:root{
+  --ms-panel:url('assets/manuscript-panel-trim.png');
+  --ms-panel-tall:url('assets/manuscript-panel-tall-trim.png');
+}
+
+body:not(.playing) .brand{
+  width:100%;
+  height:42svh;
+  min-height:230px;
+  position:relative;
+  display:grid;
+  place-items:end center;
+  padding-bottom:0;
+  animation:title-arrive-v10 2.85s cubic-bezier(.2,.8,.22,1) both!important;
+  transform-origin:center center;
+  overflow:visible;
+}
+@keyframes title-arrive-v10{
+  0%{opacity:0;transform:translateY(17svh) scale(1.22)}
+  14%{opacity:1;transform:translateY(17svh) scale(1.22)}
+  44%{opacity:1;transform:translateY(17svh) scale(1.22)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+body:not(.playing) .brand img{
+  width:min(89vw,560px)!important;
+  max-height:30svh!important;
+  filter:drop-shadow(0 6px 7px #000d);
+}
+body:not(.playing) .brand p{margin:-2px auto 8px;font-size:.66rem;letter-spacing:.24em}
+body:not(.playing) .brand::after{
+  content:'';
+  position:absolute;
+  top:16%;
+  left:-36%;
+  width:28%;
+  height:28%;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,249,216,.0) 24%,rgba(255,248,217,.88) 47%,rgba(255,255,255,.95) 52%,rgba(255,244,196,.78) 58%,rgba(255,255,255,0) 82%);
+  filter:blur(1.2px);
+  mix-blend-mode:screen;
+  transform:skewX(-22deg) rotate(-6deg);
+  opacity:0;
+  pointer-events:none;
+  animation:title-sweep-v10 2.85s ease-out both;
+}
+@keyframes title-sweep-v10{
+  0%,45%{opacity:0;left:-36%}
+  50%{opacity:.92}
+  63%{opacity:.98;left:52%}
+  73%{opacity:0;left:78%}
+  100%{opacity:0;left:78%}
+}
+body:not(.playing) .main-menu-buttons{
+  animation:menu-arrive-v10 .72s 2.05s ease-out both!important;
+}
+@keyframes menu-arrive-v10{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+body:not(.playing) .parchment-menu,
+.result-actions button,
+.lobby>.menu-options .primary,
+.lobby>.menu-options .join-grid button,
+#gameMenuPanel .mini,
+#gameMenuPanel .danger{
+  position:relative!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible;
+  color:#4a2a18!important;
+  text-shadow:0 1px #fff3c4!important;
+}
+body:not(.playing) .parchment-menu{min-height:66px!important;padding:11px 25px!important;filter:drop-shadow(0 5px 5px #0a0404ae)!important;}
+body:not(.playing) .parchment-menu::before,
+.result-actions button::before,
+.lobby>.menu-options .primary::before,
+.lobby>.menu-options .join-grid button::before,
+#gameMenuPanel .mini::before,
+#gameMenuPanel .danger::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:transparent var(--ms-panel) center/100% 100% no-repeat;
+  z-index:0;
+  pointer-events:none;
+}
+body:not(.playing) .parchment-menu > span,
+.result-actions button > *,
+.lobby>.menu-options .primary > *,
+.lobby>.menu-options .join-grid button > *,
+#gameMenuPanel .mini > *,
+#gameMenuPanel .danger > *{position:relative;z-index:1}
+body:not(.playing) .parchment-menu span:first-letter{font-size:1.42em;color:#9c3130;font-weight:900}
+
+body:not(.playing) .lobby>.menu-options,
+.result-codex,
+#gameMenuPanel{
+  position:relative;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  color:#472b1b!important;
+  overflow:visible;
+}
+body:not(.playing) .lobby>.menu-options::before,
+.result-codex::before,
+#gameMenuPanel::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:transparent var(--ms-panel-tall) center/100% 100% no-repeat;
+  z-index:0;
+  pointer-events:none;
+}
+body:not(.playing) .lobby>.menu-options > *,
+.result-codex > *,
+#gameMenuPanel > *{position:relative;z-index:1}
+
+body:not(.playing) .lobby>.menu-options{
+  width:min(90vw,430px);
+  padding:46px 38px 40px!important;
+  box-shadow:0 0 0 100vmax #080402b8!important, 0 16px 34px #000c!important;
+  font-family:Palatino Linotype,Book Antiqua,Georgia,serif!important;
+}
+body:not(.playing) .lobby>.menu-options .close-options{
+  position:absolute;
+  top:20px;
+  right:22px;
+  float:none;
+  font-size:25px;
+  padding:0 8px;
+  color:#6a3422!important;
+  z-index:2;
+}
+body:not(.playing) .lobby>.menu-options input,
+body:not(.playing) .lobby>.menu-options select{
+  background:#f7ead0e8!important;
+  border:1px solid #9d7648!important;
+  color:#3f2719!important;
+}
+
+.result-panel{background:#100907c9;backdrop-filter:blur(4px)}
+.result-codex{
+  width:min(92vw,470px);
+  padding:44px 34px 38px;
+  text-align:center;
+  box-shadow:0 25px 60px #000d!important;
+}
+.result-codex h2{font-size:clamp(1.5rem,6vw,2.2rem);margin:10px auto;color:#6c301b;text-shadow:0 1px #ffeabe}
+.result-codex p{margin:8px auto 20px;font-size:.95rem}
+.result-actions button{min-width:124px;min-height:54px;padding:10px 16px;font-family:Palatino Linotype,Book Antiqua,Georgia,serif!important;font-weight:700!important;}
+.result-actions .mini{min-width:160px}
+
+#gameMenuPanel{
+  padding:40px 30px 30px;
+  box-shadow:0 14px 40px #000c;
+}
+#gameMenuPanel .game-menu-head strong{font-family:Palatino Linotype,Book Antiqua,Georgia,serif;font-size:1.15rem}
+#gameMenuPanel .game-menu-head button{background:transparent;border:0;color:#5b341f;font-size:1.4rem}
+
+@media(max-width:470px){
+  body:not(.playing) .brand{height:40svh;min-height:220px}
+  body:not(.playing) .brand img{width:min(87vw,510px)!important;max-height:24svh!important}
+  body:not(.playing) .brand p{font-size:.6rem;letter-spacing:.2em;margin:0 auto 6px}
+  body:not(.playing) .lobby>.menu-options{padding:40px 28px 34px!important}
+  .result-codex{padding:38px 24px 30px;width:min(94vw,430px)}
+  .result-actions button{min-height:50px;min-width:116px;padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.playing) .brand::after,body:not(.playing) .brand,body:not(.playing) .main-menu-buttons{animation:none!important}
+}
