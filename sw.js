@@ -1,5 +1,5 @@
 // Langschwert v8 GitHub Pages install: paths relative to this deployment folder.
-const CACHE='langschwert-gh-pages-v9-1';
+const CACHE='langschwert-gh-pages-v11-1';
 const FILES=[
   "./",
   "./index.html",
@@ -16,6 +16,8 @@ const FILES=[
   "./assets/board.png",
   "./assets/manuscript-panel.png",
   "./assets/manuscript-panel-tall.png",
+  "./assets/manuscript-panel-trim.png",
+  "./assets/manuscript-panel-tall-trim.png",
   "./assets/capture.wav",
   "./assets/card.wav",
   "./assets/cards/alber.webp",
