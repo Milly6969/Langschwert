@@ -20,3 +20,12 @@ The client connects to the existing Firebase project configured in `firebase-con
 - PWA offline caching includes all game art, but online multiplayer requires Internet access.
 - Static site assets and JavaScript are public. Don't put secrets in this repository.
 - The PWA has not yet been live-tested via GitHub Pages or with two devices.
+
+
+## v11.2 fixes
+- Restore illustrated manuscript parchment backgrounds to all menu buttons (text remains visible).
+- Show "Two Schools · One Hall" in the bottom footer instead of underneath the animated logo.
+- Slightly contract hall artwork horizontally to bring the corner tables into the frame.
+- Move home menu up and finish the light sweep before the title retreats.
+- Ensure game menu buttons for Home, concession, and controls are visible with parchment backgrounds.
+- Increment visible build number in Settings and service worker cache key.

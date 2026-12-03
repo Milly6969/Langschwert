@@ -4,7 +4,7 @@
 <div id="cardAnimationLayer" class="card-animation-layer" aria-hidden="true"></div>
 <div id="resultPanel" class="result-panel hidden" role="dialog" aria-modal="true" aria-labelledby="resultHeading"><div class="result-codex"><div class="result-ornament">❦ ⚔ ❦</div><div id="resultSeal" class="result-seal"><img src="assets/icon.png" alt="Langschwert heraldic seal"></div><div id="resultWinner" class="result-winner"></div><h2 id="resultHeading"></h2><p id="resultDetail"></p><div class="result-actions"><button id="resultNew" class="primary">New Bout</button><button id="resultMenu">Hall Menu</button><button id="resultClose" class="mini">View Board</button></div></div></div>
 <main class="app">
-<header class="brand"><div class="title-art"><img src="assets/title.png" alt="Langschwert — The Way of the Long Sword"></div><p>TWO SCHOOLS · ONE HALL</p></header>
+<header class="brand"><div class="title-art"><img src="assets/title.png" alt="Langschwert — The Way of the Long Sword"></div></header>
 <section id="lobby" class="lobby" aria-label="Langschwert menu">
   <button id="settingsBtn" class="settings-gear" type="button" aria-label="Settings">⚙</button>
   <div class="main-menu-buttons">
@@ -34,7 +34,7 @@
     <h2>Settings</h2>
     <label class="settings-sound"><input type="checkbox" id="menuSound" checked> Sound effects</label>
     <p class="helper">Music and effects can be replaced in a later update.</p>
-    <div class="build-info" aria-label="App build version">Langschwert · v11.1</div>
+    <div class="build-info" aria-label="App build version">Langschwert · v11.2</div>
     <button id="checkUpdateBtn" class="text-btn" type="button">Check for updates</button>
     <p id="updateState" class="helper" aria-live="polite"></p>
   </div>
@@ -61,17 +61,17 @@
   <button id="gameMenuBtn" class="game-corner-gear" type="button" aria-label="Game menu" aria-expanded="false" aria-controls="gameMenuPanel">⚙</button>
   <aside id="gameMenuPanel" class="game-menu-panel hidden" role="dialog" aria-label="Game settings">
     <div class="game-menu-head"><strong>Langschwert</strong><button id="closeGameMenu" type="button" aria-label="Close game menu">×</button></div>
-    <div class="room-bar"><span id="roomTag">LOCAL DUEL</span><div class="room-actions"><button id="copyBtn" class="mini hidden">Copy invite</button><button id="lobbyBtn" class="mini">Home</button></div></div>
+    <div class="room-bar"><span id="roomTag">LOCAL DUEL</span><div class="room-actions"><button id="copyBtn" class="mini hidden">Copy invite</button><button id="lobbyBtn" class="mini">Hall Menu</button></div></div>
     <div class="turn-panel sr-only"><strong id="turnText"></strong><span id="turnDetail"></span></div>
     <div class="game-actions">
       <button id="flipBtn" class="mini hidden">Flip board</button>
       <label id="autoFlipWrap" class="mini-label hidden"><input id="autoFlip" type="checkbox" checked> Auto flip</label>
       <button id="passBtn" class="mini hidden">Pass turn</button>
       <button id="rematchBtn" class="mini hidden">New bout</button>
-      <button id="resignBtn" class="mini danger">Resign</button>
+      <button id="resignBtn" class="mini danger">Concede Bout</button>
       <label><input type="checkbox" id="soundCheck" checked> Sound</label>
     </div>
   </aside>
 </section>
-<footer>LANGSCHWERT · THE WAY OF THE LONG SWORD</footer>
+<footer>TWO SCHOOLS · ONE HALL</footer>
 </main><script src="game.js"></script><script type="module" src="app.js"></script></body></html>

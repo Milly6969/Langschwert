@@ -935,3 +935,153 @@ body:not(.playing) .main-menu-buttons{
 .build-info{font-family:Georgia,serif;text-align:center;font-size:.82rem;letter-spacing:.08em;color:#745032;margin:15px 0 6px;}
 #checkUpdateBtn{display:block;margin:4px auto;color:#613a22;text-decoration:underline;font-size:.85rem;padding:8px 12px;background:transparent;border:0;}
 #updateState{text-align:center;margin-top:4px;min-height:1em;}
+
+
+/* Langschwert v11.2: repair parchment buttons and accessible in-game menus. */
+/* Use the transparent illustrated PNG as the REAL visible button edge. Avoid
+   ::before overlays: they covered text on Android and were disabled on home. */
+body:not(.playing) #lobby .main-menu-buttons .parchment-menu,
+body:not(.playing) #lobby .menu-options .primary,
+body:not(.playing) #lobby .menu-options .join-grid button,
+body.playing #gameMenuPanel button.mini,
+body.playing #gameMenuPanel button.danger,
+.result-actions button{
+  background: transparent url('assets/manuscript-panel-trim.png') center / 100% 100% no-repeat!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:#512c18!important;
+  text-shadow:0 1px #fff6dd!important;
+  font-family:Palatino Linotype,Book Antiqua,Georgia,serif!important;
+  font-weight:700!important;
+  opacity:1;
+}
+body:not(.playing) #lobby .main-menu-buttons .parchment-menu::before,
+body:not(.playing) #lobby .main-menu-buttons .parchment-menu::after,
+body:not(.playing) #lobby .menu-options .primary::before,
+body:not(.playing) #lobby .menu-options .join-grid button::before,
+body.playing #gameMenuPanel button.mini::before,
+body.playing #gameMenuPanel button.danger::before,
+.result-actions button::before{display:none!important;content:none!important;}
+body:not(.playing) #lobby .main-menu-buttons .parchment-menu{
+  min-height:65px!important;
+  padding:9px 18px!important;
+  filter:drop-shadow(0 4px 5px #140903b0)!important;
+}
+body:not(.playing) #lobby .main-menu-buttons .parchment-menu > span{
+  display:inline-block;
+  position:relative;
+  z-index:1;
+}
+body:not(.playing) #lobby .main-menu-buttons{
+  width:min(100%,430px);
+  margin-top:-20px;
+  gap:9px;
+}
+body:not(.playing) #lobby{
+  padding-top:0;
+}
+body:not(.playing) .brand .title-art{
+  animation:title-entrance-v112 3s cubic-bezier(.2,.79,.2,1) both!important;
+}
+/* Start shine as the title first appears; finish before the retreat begins. */
+@keyframes title-entrance-v112{
+  0%{opacity:0;transform:translateY(12svh) scale(1.12)}
+  11%{opacity:1;transform:translateY(12svh) scale(1.12)}
+  56%{opacity:1;transform:translateY(12svh) scale(1.12)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+body:not(.playing) .brand .title-art::after{
+  animation:title-light-v112 3s linear both!important;
+}
+@keyframes title-light-v112{
+  0%,9%{opacity:0;background-position:100% 50%}
+  13%{opacity:1;background-position:100% 50%}
+  46%{opacity:1;background-position:0% 50%}
+  53%,100%{opacity:0;background-position:0% 50%}
+}
+body:not(.playing) .main-menu-buttons{
+  animation:menu-arrive-v112 .8s 2.18s ease-out both!important;
+}
+@keyframes menu-arrive-v112{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+body:not(.playing) .brand p{display:none!important}
+body:not(.playing) .app footer{
+  position:relative;
+  margin-top:auto;
+  padding:0 0 max(6px,env(safe-area-inset-bottom));
+  font-size:clamp(.7rem,2.4vw,1.05rem);
+  font-weight:600;
+  color:#ead5ad;
+  letter-spacing:.22em;
+  text-shadow:0 2px 4px #000;
+}
+/* Bring both small tables inward by 2% without cutting off the side columns.
+   Retain a dark matching backing at the narrow exposed edges. */
+body:not(.playing)::after{
+  background-size:100% 100%,96% 100%!important;
+  background-color:#24170f;
+}
+/* A clearer and more compact in-bout manuscript sheet. */
+body.playing #gameMenuPanel{
+  width:min(94vw,340px)!important;
+  padding:36px 29px 27px!important;
+  color:#4e2c1c!important;
+  max-height:min(80svh,550px);
+  overflow:visible!important;
+}
+body.playing #gameMenuPanel::before{
+  background-image:url('assets/manuscript-panel-tall-trim.png')!important;
+  background-size:100% 100%!important;
+}
+body.playing #gameMenuPanel .game-menu-head{
+  padding-bottom:5px;
+}
+body.playing #gameMenuPanel .room-bar{
+  display:flex!important;
+  flex-wrap:wrap;
+  align-items:center;
+  row-gap:8px;
+}
+body.playing #gameMenuPanel .room-actions{
+  gap:7px;
+  flex-wrap:wrap;
+}
+body.playing #gameMenuPanel .game-actions{
+  display:flex!important;
+  align-items:center;
+  gap:9px!important;
+}
+body.playing #gameMenuPanel .room-actions button,
+body.playing #gameMenuPanel .game-actions button{
+  min-height:43px;
+  min-width:115px;
+  padding:8px 14px!important;
+  line-height:1.15;
+  font-size:.86rem!important;
+  white-space:normal;
+}
+body.playing #gameMenuPanel .game-actions label{
+  color:#57321e!important;
+  min-height:24px;
+}
+body.playing #gameMenuPanel #lobbyBtn{min-width:130px;}
+body.playing #gameMenuPanel #resignBtn{min-width:155px;}
+body.playing #gameMenuPanel button.mini:focus-visible,
+body.playing #gameMenuPanel button.danger:focus-visible{outline:2px solid #9b5527;outline-offset:2px}
+@media(max-width:470px){
+  body:not(.playing) #lobby .main-menu-buttons{margin-top:-24px;gap:8px}
+  body:not(.playing) #lobby .main-menu-buttons .parchment-menu{min-height:61px!important}
+  body.playing #gameMenuPanel{width:min(90vw,330px)!important;padding:34px 26px 25px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.playing) .brand .title-art,
+  body:not(.playing) .brand .title-art::after,
+  body:not(.playing) .main-menu-buttons{animation:none!important}
+}
+/* The in-game parchment must float above the board, not participate in layout. */
+body.playing #gameMenuPanel{
+  position:fixed!important;
+  z-index:1000!important;
+  right:max(8px,env(safe-area-inset-right))!important;
+  bottom:calc(max(6px,env(safe-area-inset-bottom)) + 43px)!important;
+}
