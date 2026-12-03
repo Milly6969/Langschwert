@@ -930,3 +930,8 @@ body:not(.playing) .main-menu-buttons{
   }
   body:not(.playing) .brand .title-art::after{opacity:0!important}
 }
+
+/* Visible build marker for identifying an old installed PWA. */
+.build-info{font-family:Georgia,serif;text-align:center;font-size:.82rem;letter-spacing:.08em;color:#745032;margin:15px 0 6px;}
+#checkUpdateBtn{display:block;margin:4px auto;color:#613a22;text-decoration:underline;font-size:.85rem;padding:8px 12px;background:transparent;border:0;}
+#updateState{text-align:center;margin-top:4px;min-height:1em;}

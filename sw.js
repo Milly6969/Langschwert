@@ -1,5 +1,5 @@
 // Langschwert v8 GitHub Pages install: paths relative to this deployment folder.
-const CACHE='langschwert-gh-pages-v11-1';
+const CACHE='langschwert-gh-pages-v11-1b';
 const FILES=[
   "./",
   "./index.html",
@@ -91,8 +91,12 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
   const req=event.request,url=new URL(req.url);
   if(req.method!=='GET'||url.origin!==self.location.origin)return;
-  if(req.mode==='navigate'){
-    event.respondWith(fetch(req).catch(()=>caches.match('./index.html')));
+  const shell=/\/(index\.html|style\.css|app\.js|game\.js|sync\.mjs|card-map\.js|art-map\.js|grid-map\.js|sw\.js)$/.test(url.pathname);
+  if(req.mode==='navigate'||shell){
+    event.respondWith(fetch(req,{cache:'no-store'}).then(response=>{
+      if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(req,copy)));}
+      return response;
+    }).catch(()=>caches.match(req).then(r=>r||caches.match('./index.html'))));
     return;
   }
   event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{

@@ -126,6 +126,18 @@ $('enterHallBtn').onclick=()=>$('splash').classList.add('hidden');
 $('singleMenuBtn').onclick=()=>{ $('settingsPanel').classList.add('hidden');openMenu($('singleOptions').classList.contains('hidden')?'single':null); };
 $('multiMenuBtn').onclick=()=>{ $('settingsPanel').classList.add('hidden');openMenu($('multiOptions').classList.contains('hidden')?'multi':null); };
 $('settingsBtn').onclick=()=>{openMenu(null);$('settingsPanel').classList.toggle('hidden');};
+$('checkUpdateBtn').onclick=async()=>{
+  const status=$('updateState');
+  status.textContent='Checking for an updated version…';
+  if(!('serviceWorker' in navigator)){status.textContent='Open the hosted app in Chrome to check for updates.';return;}
+  try{
+    const reg=await navigator.serviceWorker.getRegistration();
+    if(reg)await reg.update();
+    // A reload checks the latest page and assets using the network-first app shell.
+    status.textContent='Refreshing to the latest published version…';
+    location.reload();
+  }catch(err){status.textContent='Update check failed. Check your internet connection.';}
+};
 for(const b of document.querySelectorAll('[data-close-menu]'))b.onclick=()=>{openMenu(null);$('settingsPanel').classList.add('hidden');};
 $('menuSound').checked=$('soundCheck').checked;
 $('menuSound').onchange=()=>{ $('soundCheck').checked=$('menuSound').checked;localStorage.setItem(SOUND_KEY,$('soundCheck').checked?'on':'off'); };
